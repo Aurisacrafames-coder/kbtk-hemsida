@@ -477,17 +477,28 @@ function CompetitionForm() {
       <form
         className="site-form"
         onSubmit={(event) =>
-          void handleSubmit(event, (formData) => ({
-            name: formData.get('name'),
-            email: formData.get('email'),
-            phone: formData.get('phone'),
-            competition: formData.get('competition'),
-            class_info: formData.get('class_info'),
-            team_interest: formData.get('team_interest'),
-            swish_amount: formData.get('swish_amount'),
-            license_confirmed: formData.get('license_confirmed') === 'on',
-            swish_confirmed: formData.get('swish_confirmed') === 'on',
-          }))
+          void handleSubmit(event, (formData) => {
+            const personalId = validateSwedishPersonalId(
+              String(formData.get('personal_id_date') ?? ''),
+              String(formData.get('personal_id_suffix') ?? ''),
+            );
+            if (!personalId.ok) {
+              throw new Error(personalId.message);
+            }
+            return {
+              name: formData.get('name'),
+              email: formData.get('email'),
+              phone: formData.get('phone'),
+              personal_id_date: personalId.normalizedDate,
+              personal_id_suffix: personalId.normalizedSuffix,
+              competition: formData.get('competition'),
+              class_info: formData.get('class_info'),
+              team_interest: formData.get('team_interest'),
+              swish_amount: formData.get('swish_amount'),
+              license_confirmed: formData.get('license_confirmed') === 'on',
+              swish_confirmed: formData.get('swish_confirmed') === 'on',
+            };
+          })
         }
       >
         <FormHoneypot />
@@ -508,6 +519,33 @@ function CompetitionForm() {
           Telefonnummer
           <input name="phone" type="tel" required />
         </label>
+        <label>
+          Personnummer (ååååmmdd)
+          <input
+            name="personal_id_date"
+            inputMode="numeric"
+            pattern="[0-9]{8}"
+            maxLength={8}
+            required
+            placeholder="19900101"
+            autoComplete="off"
+          />
+        </label>
+        <label>
+          Personnummer (fyra siffror)
+          <input
+            name="personal_id_suffix"
+            inputMode="numeric"
+            pattern="[0-9]{4}"
+            maxLength={4}
+            required
+            placeholder="1234"
+            autoComplete="off"
+          />
+        </label>
+        <p className="form-hint">
+          Hela personnumret behövs för klubbens anmälan till arrangören.
+        </p>
         <label>
           Tävling
           <input

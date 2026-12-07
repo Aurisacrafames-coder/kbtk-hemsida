@@ -18,6 +18,7 @@ import {
   fetchYouthOpenCompetitions,
   type YouthOpenCompetition,
 } from './lib/youth-open-competitions';
+import { validateSwedishPersonalId } from './lib/personal-id';
 import { buildSwishMessage } from './lib/swish';
 import { FormHoneypot } from './FormHoneypot';
 import { SwishPaymentPanel } from './SwishPaymentPanel';
@@ -325,6 +326,13 @@ export function CompetitionSignupPage({ slug }: { slug: string }) {
     setSubmitError('');
     try {
       const formData = new FormData(event.currentTarget);
+      const personalId = validateSwedishPersonalId(
+        String(formData.get('personal_id_date') ?? ''),
+        String(formData.get('personal_id_suffix') ?? ''),
+      );
+      if (!personalId.ok) {
+        throw new Error(personalId.message);
+      }
       await submitSiteForm({
         form_type: FORM_SLUG_TYPES.tavling,
         website: String(formData.get('website') ?? ''),
@@ -332,6 +340,8 @@ export function CompetitionSignupPage({ slug }: { slug: string }) {
         name: formData.get('name'),
         email: formData.get('email'),
         phone: formData.get('phone'),
+        personal_id_date: personalId.normalizedDate,
+        personal_id_suffix: personalId.normalizedSuffix,
         selected_class_ids: selectedClassIds,
         class_partners: classPartners,
         team_interest: formData.get('team_interest'),
@@ -488,6 +498,34 @@ export function CompetitionSignupPage({ slug }: { slug: string }) {
           Telefonnummer
           <input name="phone" type="tel" required />
         </label>
+        <label>
+          Personnummer (ååååmmdd)
+          <input
+            name="personal_id_date"
+            inputMode="numeric"
+            pattern="[0-9]{8}"
+            maxLength={8}
+            required
+            placeholder="19900101"
+            autoComplete="off"
+          />
+        </label>
+        <label>
+          Personnummer (fyra siffror)
+          <input
+            name="personal_id_suffix"
+            inputMode="numeric"
+            pattern="[0-9]{4}"
+            maxLength={4}
+            required
+            placeholder="1234"
+            autoComplete="off"
+          />
+        </label>
+        <p className="form-hint">
+          Hela personnumret behövs för klubbens anmälan till arrangören. Vi kontrollerar att datum
+          och kontrollsiffra är giltiga.
+        </p>
         <label>
           Övrigt
           <textarea
