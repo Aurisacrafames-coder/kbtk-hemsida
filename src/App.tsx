@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import HomePage from './HomePage';
 import ClubShopPage from './ClubShopPage';
 import FastningsspelenPage from './FastningsspelenPage';
@@ -37,9 +37,37 @@ function getStaticPage(
   return null;
 }
 
+const HALL_BAR_MIN_WIDTH = 168;
+
+function headerFitsExpandedNav(header: HTMLElement) {
+  const brand = header.querySelector('.brand');
+  const nav = header.querySelector('.main-nav');
+  const hall = header.querySelector('.hall-today-bar');
+  if (!(brand instanceof HTMLElement) || !(nav instanceof HTMLElement)) {
+    return true;
+  }
+
+  const headerStyles = getComputedStyle(header);
+  const padding =
+    Number.parseFloat(headerStyles.paddingLeft) + Number.parseFloat(headerStyles.paddingRight);
+  const gap = Number.parseFloat(headerStyles.columnGap || headerStyles.gap) || 0;
+  const links = [...nav.querySelectorAll('a')];
+  const navGap = Number.parseFloat(getComputedStyle(nav).columnGap || getComputedStyle(nav).gap) || 0;
+  const navWidth =
+    links.reduce((sum, link) => sum + link.getBoundingClientRect().width, 0) +
+    Math.max(0, links.length - 1) * navGap;
+  const hallWidth = hall instanceof HTMLElement ? HALL_BAR_MIN_WIDTH : 0;
+  const gaps = gap * (hall instanceof HTMLElement ? 2 : 1);
+  const needed = padding + brand.getBoundingClientRect().width + hallWidth + navWidth + gaps;
+
+  return needed <= header.clientWidth + 1;
+}
+
 export default function App() {
   const [pathname, setPathname] = useState(readPathname);
   const [navOpen, setNavOpen] = useState(false);
+  const [navCompact, setNavCompact] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const onNavigate = () => {
@@ -60,9 +88,39 @@ export default function App() {
     setNavOpen(false);
   }
 
+  useLayoutEffect(() => {
+    const header = headerRef.current;
+    if (!header || !showMainNav) {
+      setNavCompact(false);
+      return;
+    }
+
+    const update = () => {
+      header.classList.remove('nav-compact');
+      const fits = window.innerWidth > 1024 && headerFitsExpandedNav(header);
+      header.classList.toggle('nav-compact', !fits);
+      setNavCompact(!fits);
+      if (fits) {
+        setNavOpen(false);
+      }
+    };
+
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(header);
+    window.addEventListener('resize', update);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', update);
+    };
+  }, [showMainNav, pathname]);
+
   return (
     <>
-      <header className={`site-header${navOpen ? ' site-header-nav-open' : ''}`}>
+      <header
+        ref={headerRef}
+        className={`site-header${navOpen ? ' site-header-nav-open' : ''}${navCompact ? ' nav-compact' : ''}`}
+      >
         <div className="site-header-top">
           <a className="brand" href="/" aria-label="Till startsidan">
             <img className="brand-logo" src="/kbtk-logo.png" alt="Kungälvs Bordtennisklubb" />
