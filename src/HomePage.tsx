@@ -9,6 +9,7 @@ import {
   FASTNINGSSPELEN_POSTER,
 } from './lib/fastningsspelen';
 import { FAQ_ENTRIES } from './lib/faq-knowledge';
+import { SponsorGrid } from './SponsorGrid';
 import { fetchPublicSignupGroups, type PublicSignupGroup } from './lib/signup-groups';
 import { SignupGroupInfoPanel } from './SignupGroupInfoPanel';
 import {
@@ -82,39 +83,6 @@ const series: Array<{ name: string; href?: string }> = [
 const quickLinks = [
   { label: 'Licensanmälan', href: '/form/licens' },
   { label: 'Tävlingsanmälan', href: '/form/tavling' },
-];
-
-const sponsors = [
-  {
-    name: 'Ställets Rör',
-    shortName: 'SR',
-    href: 'http://www.stalletsror.se/',
-    color: '#123b63',
-  },
-  {
-    name: 'HusmanHagberg',
-    shortName: 'HH',
-    href: 'https://www.husmanhagberg.se/',
-    color: '#14213d',
-  },
-  {
-    name: 'BOKAB',
-    shortName: 'B',
-    href: 'https://www.bokab.nu/',
-    color: '#0f5132',
-  },
-  {
-    name: 'Erik Olsson',
-    shortName: 'EO',
-    href: 'https://www.erikolsson.se/',
-    color: '#1f2937',
-  },
-  {
-    name: 'Kungälv Energi',
-    shortName: 'KE',
-    href: 'https://www.kungalvenergi.se/',
-    color: '#0b5d98',
-  },
 ];
 
 const seasonFees: Array<{
@@ -706,7 +674,7 @@ function HomePage() {
                   Stadgar 2024
                 </a>
                 <a href="/klubbkop">Klubbköp</a>
-                <a href="#sponsorer">Våra sponsorer</a>
+                <a href="/sponsorer">Våra sponsorer</a>
                 <a href="#para">ParaPingis 360</a>
                 <a href="#incheckning">Check-in i hallen</a>
                 <a href="#kontakt">Kontakta klubben</a>
@@ -858,24 +826,16 @@ function HomePage() {
           <div className="section-heading">
             <p className="eyebrow">Sponsorer</p>
             <h2 id="sponsors-title">Tack till våra sponsorer</h2>
+            <p>
+              Tack till företagen som stöttar Kungälvs BTK och gör verksamheten möjlig.
+            </p>
           </div>
-          <div className="sponsor-grid">
-            {sponsors.map((sponsor) => (
-              <a
-                className="sponsor-card"
-                href={sponsor.href}
-                key={sponsor.name}
-                rel="noreferrer"
-                target="_blank"
-              >
-                <span className="sponsor-logo" style={{ background: sponsor.color }}>
-                  <span className="sponsor-logo-badge">{sponsor.shortName}</span>
-                  <strong>{sponsor.name}</strong>
-                </span>
-                <span>{sponsor.name}</span>
-              </a>
-            ))}
-          </div>
+          <SponsorGrid />
+          <p className="sponsor-more">
+            <a className="text-link" href="/sponsorer">
+              Läs mer om våra sponsorer
+            </a>
+          </p>
         </section>
 
         <section className="section faq-section" id="fragor" aria-labelledby="faq-title">

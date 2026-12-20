@@ -3,6 +3,7 @@ import HomePage from './HomePage';
 import ClubShopPage from './ClubShopPage';
 import FastningsspelenPage from './FastningsspelenPage';
 import RankingPage from './RankingPage';
+import SponsorsPage from './SponsorsPage';
 import NewsListPage from './NewsListPage';
 import NewsArticlePage from './NewsArticlePage';
 import { FormPage } from './FormPage';
@@ -25,11 +26,14 @@ function getNewsRoute(pathname: string): { kind: 'list' } | { kind: 'article'; s
   return null;
 }
 
-function getStaticPage(pathname: string): 'klubbkop' | 'ranking' | 'fastningsspelen' | null {
+function getStaticPage(
+  pathname: string,
+): 'klubbkop' | 'ranking' | 'fastningsspelen' | 'sponsorer' | null {
   const path = pathname.replace(/\/$/, '') || '/';
   if (path === '/klubbkop') return 'klubbkop';
   if (path === '/ranking') return 'ranking';
   if (path === '/fastningsspelen') return 'fastningsspelen';
+  if (path === '/sponsorer') return 'sponsorer';
   return null;
 }
 
@@ -113,6 +117,9 @@ export default function App() {
             <a href="/#klubbinfo" onClick={closeNav}>
               Klubbinfo
             </a>
+            <a href="/sponsorer" onClick={closeNav}>
+              Sponsorer
+            </a>
             <a href="/form/kontakt" onClick={closeNav}>
               Kontakt
             </a>
@@ -127,6 +134,7 @@ export default function App() {
       {staticPage === 'klubbkop' ? <ClubShopPage /> : null}
       {staticPage === 'ranking' ? <RankingPage /> : null}
       {staticPage === 'fastningsspelen' ? <FastningsspelenPage /> : null}
+      {staticPage === 'sponsorer' ? <SponsorsPage /> : null}
       {newsRoute?.kind === 'list' ? <NewsListPage /> : null}
       {newsRoute?.kind === 'article' ? <NewsArticlePage slug={newsRoute.slug} /> : null}
       {!formRoute && !staticPage && !newsRoute ? <HomePage /> : null}
