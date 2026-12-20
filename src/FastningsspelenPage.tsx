@@ -52,10 +52,6 @@ export default function FastningsspelenPage() {
             Kungälvs BTK:s stora bordtennisturnering är tillbaka. 24–25 april i
             Mimershallen, med 32 bord och två dagar fyllda av pingis.
           </p>
-          <p className="fs-club-note">
-            Det är spelarens förening som gör anmälan till Fästningsspelen.
-            Spelare anmäler sig inte personligen.
-          </p>
           <dl className="fs-facts">
             <div>
               <dt>Datum</dt>
@@ -77,6 +73,10 @@ export default function FastningsspelenPage() {
               </dd>
             </div>
           </dl>
+          <p className="fs-club-note">
+            Det är spelarens förening som gör anmälan till Fästningsspelen.
+            Spelare anmäler sig inte personligen.
+          </p>
           <div className="button-row">
             <a className="button primary" href={`mailto:${FASTNINGSSPELEN_EMAIL}`}>
               Föreningsanmälan via mejl
