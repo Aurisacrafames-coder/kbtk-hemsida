@@ -1704,21 +1704,9 @@ a.sponsor-card:hover {
   }
 }
 
-.site-header.nav-compact {
-  align-items: stretch;
-}
-
-.site-header.nav-compact .site-header-top {
-  flex: 1 1 100%;
-}
-
 .site-header.nav-compact .nav-toggle {
   display: inline-flex;
   flex-shrink: 0;
-}
-
-.site-header.nav-compact .hall-today-bar {
-  flex: 1 1 100%;
 }
 
 .site-header.nav-compact .main-nav {
@@ -1744,6 +1732,55 @@ a.sponsor-card:hover {
   padding: 12px 14px;
   font-size: 1rem;
   border-radius: 12px;
+}
+
+@media (min-width: 1025px) {
+  .site-header.nav-compact {
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+
+  .site-header.nav-compact .site-header-top {
+    display: contents;
+  }
+
+  .site-header.nav-compact .brand {
+    order: 1;
+    flex-shrink: 0;
+  }
+
+  .site-header.nav-compact .hall-today-bar {
+    order: 2;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .site-header.nav-compact .nav-toggle {
+    order: 3;
+    margin-left: auto;
+  }
+
+  .site-header.nav-compact .main-nav {
+    order: 4;
+  }
+
+  .site-header.nav-compact.site-header-nav-open {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 1024px) {
+  .site-header.nav-compact {
+    align-items: stretch;
+  }
+
+  .site-header.nav-compact .site-header-top {
+    flex: 1 1 100%;
+  }
+
+  .site-header.nav-compact .hall-today-bar {
+    flex: 1 1 100%;
+  }
 }
 
 @media (max-width: 620px) {
