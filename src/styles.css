@@ -1673,9 +1673,13 @@ a.sponsor-card:hover {
     width: auto;
   }
 
+  .site-header:not(.nav-compact) .brand {
+    flex-shrink: 0;
+  }
+
   .site-header:not(.nav-compact) .hall-today-bar {
-    flex: 1 1 auto;
-    min-width: 0;
+    flex: 0 0 auto;
+    min-width: max-content;
   }
 
   .site-header:not(.nav-compact) .main-nav {

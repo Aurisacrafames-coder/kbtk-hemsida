@@ -37,7 +37,31 @@ function getStaticPage(
   return null;
 }
 
-const HALL_BAR_MIN_WIDTH = 168;
+function hallContentWidth(hall: HTMLElement) {
+  const schedule = hall.querySelector('.hall-today-schedule');
+  const styles = getComputedStyle(hall);
+  const padding =
+    Number.parseFloat(styles.paddingLeft) + Number.parseFloat(styles.paddingRight);
+  const border =
+    Number.parseFloat(styles.borderLeftWidth) + Number.parseFloat(styles.borderRightWidth);
+
+  if (schedule instanceof HTMLElement) {
+    const sessions = [...schedule.querySelectorAll('.hall-today-session, .hall-today-empty, .hall-today-loading')];
+    const gap = Number.parseFloat(getComputedStyle(schedule).columnGap || getComputedStyle(schedule).gap) || 0;
+    const widest = sessions.reduce(
+      (max, session) => Math.max(max, session.getBoundingClientRect().width),
+      0,
+    );
+    const content =
+      sessions.length > 0
+        ? sessions.reduce((sum, session) => sum + session.getBoundingClientRect().width, 0) +
+          Math.max(0, sessions.length - 1) * gap
+        : schedule.scrollWidth;
+    return Math.max(content, widest) + padding + border;
+  }
+
+  return hall.scrollWidth;
+}
 
 function headerFitsExpandedNav(header: HTMLElement) {
   const brand = header.querySelector('.brand');
@@ -56,11 +80,27 @@ function headerFitsExpandedNav(header: HTMLElement) {
   const navWidth =
     links.reduce((sum, link) => sum + link.getBoundingClientRect().width, 0) +
     Math.max(0, links.length - 1) * navGap;
-  const hallWidth = hall instanceof HTMLElement ? HALL_BAR_MIN_WIDTH : 0;
+  const hallWidth = hall instanceof HTMLElement ? hallContentWidth(hall) : 0;
   const gaps = gap * (hall instanceof HTMLElement ? 2 : 1);
   const needed = padding + brand.getBoundingClientRect().width + hallWidth + navWidth + gaps;
 
-  return needed <= header.clientWidth + 1;
+  if (needed > header.clientWidth + 1) {
+    return false;
+  }
+
+  const lastLink = links[links.length - 1];
+  if (lastLink && lastLink.getBoundingClientRect().right > header.getBoundingClientRect().right - 8) {
+    return false;
+  }
+
+  if (hall instanceof HTMLElement) {
+    const schedule = hall.querySelector('.hall-today-schedule');
+    if (schedule instanceof HTMLElement && schedule.scrollWidth > schedule.clientWidth + 2) {
+      return false;
+    }
+  }
+
+  return true;
 }
 
 export default function App() {
@@ -106,11 +146,14 @@ export default function App() {
     };
 
     update();
-    const observer = new ResizeObserver(update);
-    observer.observe(header);
+    const resizeObserver = new ResizeObserver(update);
+    resizeObserver.observe(header);
+    const mutationObserver = new MutationObserver(update);
+    mutationObserver.observe(header, { childList: true, subtree: true, characterData: true });
     window.addEventListener('resize', update);
     return () => {
-      observer.disconnect();
+      resizeObserver.disconnect();
+      mutationObserver.disconnect();
       window.removeEventListener('resize', update);
     };
   }, [showMainNav, pathname]);
