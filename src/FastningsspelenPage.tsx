@@ -52,6 +52,10 @@ export default function FastningsspelenPage() {
             Kungälvs BTK:s stora bordtennisturnering är tillbaka. 24–25 april i
             Mimershallen, med 32 bord och två dagar fyllda av pingis.
           </p>
+          <p className="fs-club-note">
+            Det är spelarens förening som gör anmälan till Fästningsspelen.
+            Spelare anmäler sig inte personligen.
+          </p>
           <dl className="fs-facts">
             <div>
               <dt>Datum</dt>
@@ -68,13 +72,14 @@ export default function FastningsspelenPage() {
             <div>
               <dt>Anmälan</dt>
               <dd>
+                Föreningen mejlar{' '}
                 <a href={`mailto:${FASTNINGSSPELEN_EMAIL}`}>{FASTNINGSSPELEN_EMAIL}</a>
               </dd>
             </div>
           </dl>
           <div className="button-row">
             <a className="button primary" href={`mailto:${FASTNINGSSPELEN_EMAIL}`}>
-              Anmäl via mejl
+              Föreningsanmälan via mejl
             </a>
             <a className="button secondary" href={FASTNINGSSPELEN_PDF} rel="noreferrer" target="_blank">
               Läs inbjudan (PDF)
@@ -111,15 +116,19 @@ export default function FastningsspelenPage() {
           <article className="panel">
             <h3>Anmälan och avgifter</h3>
             <ul className="fs-list">
+              <li>
+                Anmälan görs av spelarens förening. Den anmälda föreningen ansvarar
+                för att alla spelare har giltig licens. Spelare anmäler sig inte personligen.
+              </li>
               <li>Öppna klasser: 250 kr</li>
               <li>Övriga klasser: 200 kr</li>
               <li>Expeditionsavgift per klubb: 50 kr</li>
               <li>Efteranmälan efter 18 april: 50 kr tillägg</li>
               <li>Giltig spelarlicens krävs. Spelare utan licens får inte anmälas.</li>
               <li>
-                Anmälan skickas till{' '}
+                Föreningen skickar anmälan till{' '}
                 <a href={`mailto:${FASTNINGSSPELEN_EMAIL}`}>{FASTNINGSSPELEN_EMAIL}</a>.
-                Klubben bekräftar anmälan.
+                Vi bekräftar anmälan till föreningen.
               </li>
               <li>
                 Om ranking publiceras 5 april och en spelare går över en poänggräns

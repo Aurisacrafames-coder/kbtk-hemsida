@@ -280,7 +280,8 @@ function HomePage() {
             <h2 id="fs-home-title">Fästningsspelen är tillbaka</h2>
             <p>
               Kungälvs BTK:s stora bordtennisturnering spelas på 32 bord. Åldersklasser,
-              poängklasser, öppna klasser, veteraner och para. Anmälan senast 7 april.
+              poängklasser, öppna klasser, veteraner och para. Anmälan görs av spelarens
+              förening senast 7 april.
             </p>
             <div className="button-row">
               <a className="button primary" href={FASTNINGSSPELEN_PATH}>
