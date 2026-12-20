@@ -2724,3 +2724,235 @@ a {
     align-items: flex-start;
   }
 }
+
+.fs-home-banner {
+  display: grid;
+  grid-template-columns: minmax(180px, 280px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  padding-top: 28px;
+  padding-bottom: 18px;
+}
+
+.fs-home-poster {
+  display: block;
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: 0 18px 46px rgba(7, 31, 58, 0.16);
+}
+
+.fs-home-poster img,
+.fs-poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fs-home-copy {
+  padding: clamp(24px, 4vw, 42px);
+  color: #ffffff;
+  background:
+    linear-gradient(90deg, rgba(242, 140, 34, 0.95) 0 8px, transparent 8px),
+    radial-gradient(circle at top right, rgba(242, 140, 34, 0.22), transparent 36%),
+    linear-gradient(135deg, #06182e, #0d3158);
+  border-radius: 24px;
+}
+
+.fs-home-copy .eyebrow {
+  color: #ffd7a8;
+}
+
+.fs-home-copy h2 {
+  margin: 0 0 14px;
+  color: #ffffff;
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.fs-home-copy p {
+  margin: 0 0 22px;
+  max-width: 40rem;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.55;
+}
+
+.fs-page .fs-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.7fr);
+  gap: 32px;
+  align-items: center;
+  padding-top: 36px;
+  padding-bottom: 28px;
+}
+
+.fs-hero-copy h1 {
+  margin: 0 0 16px;
+  color: var(--navy);
+  font-size: clamp(2.3rem, 5vw, 4rem);
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+}
+
+.fs-hero-lead {
+  margin: 0 0 22px;
+  max-width: 38rem;
+  color: var(--muted);
+  font-size: 1.08rem;
+  line-height: 1.55;
+}
+
+.fs-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 18px;
+  margin: 0 0 24px;
+}
+
+.fs-facts div {
+  padding: 14px 16px;
+  background: #ffffff;
+  border: 1px solid rgba(18, 32, 51, 0.08);
+  border-left: 4px solid var(--orange);
+  border-radius: 12px;
+}
+
+.fs-facts dt {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.fs-facts dd {
+  margin: 4px 0 0;
+  color: var(--navy);
+  font-weight: 800;
+}
+
+.fs-facts a {
+  color: inherit;
+}
+
+.fs-hero-copy .button.secondary,
+.fs-page .button.secondary {
+  color: var(--navy);
+  background: #ffffff;
+  border: 1px solid rgba(7, 31, 58, 0.16);
+}
+
+.fs-poster {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 22px 50px rgba(7, 31, 58, 0.16);
+}
+
+.fs-section {
+  padding-top: 28px;
+  padding-bottom: 28px;
+}
+
+.fs-class-grid,
+.fs-info-grid,
+.fs-contact-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.fs-class-grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.fs-info-grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.fs-contact-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.fs-class-block h3,
+.fs-info-grid h3,
+.fs-contact-grid h3 {
+  margin: 0 0 12px;
+  color: var(--navy);
+}
+
+.fs-class-table-wrap {
+  overflow-x: auto;
+  background: #ffffff;
+  border: 1px solid rgba(18, 32, 51, 0.08);
+  border-radius: 16px;
+}
+
+.fs-class-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.fs-class-table th,
+.fs-class-table td {
+  padding: 11px 14px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.fs-class-table th {
+  color: #ffffff;
+  background: var(--navy);
+  font-size: 0.92rem;
+}
+
+.fs-class-table tbody tr:nth-child(even) {
+  background: #f7f3ea;
+}
+
+.fs-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.fs-list li + li {
+  margin-top: 8px;
+}
+
+.fs-contact-grid p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.fs-gdpr {
+  margin: 22px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  .fs-home-banner,
+  .fs-page .fs-hero,
+  .fs-class-grid,
+  .fs-info-grid,
+  .fs-contact-grid,
+  .fs-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .fs-home-poster {
+    max-width: 320px;
+  }
+
+  .fs-page {
+    padding-bottom: 72px;
+  }
+
+  .fs-hero-copy .button-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
