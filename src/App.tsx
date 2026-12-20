@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import HomePage from './HomePage';
 import ClubShopPage from './ClubShopPage';
+import FastningsspelenPage from './FastningsspelenPage';
 import RankingPage from './RankingPage';
 import NewsListPage from './NewsListPage';
 import NewsArticlePage from './NewsArticlePage';
@@ -24,10 +25,11 @@ function getNewsRoute(pathname: string): { kind: 'list' } | { kind: 'article'; s
   return null;
 }
 
-function getStaticPage(pathname: string): 'klubbkop' | 'ranking' | null {
+function getStaticPage(pathname: string): 'klubbkop' | 'ranking' | 'fastningsspelen' | null {
   const path = pathname.replace(/\/$/, '') || '/';
   if (path === '/klubbkop') return 'klubbkop';
   if (path === '/ranking') return 'ranking';
+  if (path === '/fastningsspelen') return 'fastningsspelen';
   return null;
 }
 
@@ -47,7 +49,8 @@ export default function App() {
   const formRoute = getFormRouteFromPath(pathname);
   const staticPage = getStaticPage(pathname);
   const newsRoute = getNewsRoute(pathname);
-  const showMainNav = !formRoute && !staticPage && !newsRoute;
+  const showMainNav =
+    !formRoute && !newsRoute && staticPage !== 'klubbkop' && staticPage !== 'ranking';
 
   function closeNav() {
     setNavOpen(false);
@@ -89,6 +92,9 @@ export default function App() {
             <a href="/" onClick={closeNav}>
               Hem
             </a>
+            <a href="/fastningsspelen" onClick={closeNav}>
+              Fästningsspelen
+            </a>
             <a href="/nyheter" onClick={closeNav}>
               Nyheter
             </a>
@@ -120,6 +126,7 @@ export default function App() {
       {formRoute?.kind === 'form' ? <FormPage slug={formRoute.slug} /> : null}
       {staticPage === 'klubbkop' ? <ClubShopPage /> : null}
       {staticPage === 'ranking' ? <RankingPage /> : null}
+      {staticPage === 'fastningsspelen' ? <FastningsspelenPage /> : null}
       {newsRoute?.kind === 'list' ? <NewsListPage /> : null}
       {newsRoute?.kind === 'article' ? <NewsArticlePage slug={newsRoute.slug} /> : null}
       {!formRoute && !staticPage && !newsRoute ? <HomePage /> : null}

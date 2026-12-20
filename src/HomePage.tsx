@@ -4,6 +4,10 @@ import {
   formatCompetitionDate,
   type PublicCompetitionSummary,
 } from './lib/competitions';
+import {
+  FASTNINGSSPELEN_PATH,
+  FASTNINGSSPELEN_POSTER,
+} from './lib/fastningsspelen';
 import { FAQ_ENTRIES } from './lib/faq-knowledge';
 import { fetchPublicSignupGroups, type PublicSignupGroup } from './lib/signup-groups';
 import { SignupGroupInfoPanel } from './SignupGroupInfoPanel';
@@ -296,6 +300,31 @@ function HomePage() {
 
   return (
       <main id="top">
+        <section className="section fs-home-banner" aria-labelledby="fs-home-title">
+          <a className="fs-home-poster" href={FASTNINGSSPELEN_PATH}>
+            <img
+              src={FASTNINGSSPELEN_POSTER}
+              alt="Affisch för Fästningsspelen 24–25 april 2027"
+            />
+          </a>
+          <div className="fs-home-copy">
+            <p className="eyebrow">24–25 april 2027 · Mimershallen</p>
+            <h2 id="fs-home-title">Fästningsspelen är tillbaka</h2>
+            <p>
+              Kungälvs BTK:s stora bordtennisturnering spelas på 32 bord. Åldersklasser,
+              poängklasser, öppna klasser, veteraner och para. Anmälan senast 7 april.
+            </p>
+            <div className="button-row">
+              <a className="button primary" href={FASTNINGSSPELEN_PATH}>
+                Till Fästningsspelen
+              </a>
+              <a className="button secondary" href="/tavlingar/Inbjudan-Fastningsspelen-2027.pdf" rel="noreferrer" target="_blank">
+                Läs inbjudan
+              </a>
+            </div>
+          </div>
+        </section>
+
         <section className="section path-section" aria-labelledby="paths-title">
           <div className="section-heading">
             <h2 className="path-heading" id="paths-title">
