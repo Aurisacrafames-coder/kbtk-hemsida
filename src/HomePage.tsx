@@ -4,7 +4,12 @@ import {
   formatCompetitionDate,
   type PublicCompetitionSummary,
 } from './lib/competitions';
+import {
+  FASTNINGSSPELEN_PATH,
+  FASTNINGSSPELEN_POSTER,
+} from './lib/fastningsspelen';
 import { FAQ_ENTRIES } from './lib/faq-knowledge';
+import { SponsorGrid } from './SponsorGrid';
 import { fetchPublicSignupGroups, type PublicSignupGroup } from './lib/signup-groups';
 import { SignupGroupInfoPanel } from './SignupGroupInfoPanel';
 import {
@@ -78,39 +83,6 @@ const series: Array<{ name: string; href?: string }> = [
 const quickLinks = [
   { label: 'Licensanmälan', href: '/form/licens' },
   { label: 'Tävlingsanmälan', href: '/form/tavling' },
-];
-
-const sponsors = [
-  {
-    name: 'Ställets Rör',
-    shortName: 'SR',
-    href: 'http://www.stalletsror.se/',
-    color: '#123b63',
-  },
-  {
-    name: 'HusmanHagberg',
-    shortName: 'HH',
-    href: 'https://www.husmanhagberg.se/',
-    color: '#14213d',
-  },
-  {
-    name: 'BOKAB',
-    shortName: 'B',
-    href: 'https://www.bokab.nu/',
-    color: '#0f5132',
-  },
-  {
-    name: 'Erik Olsson',
-    shortName: 'EO',
-    href: 'https://www.erikolsson.se/',
-    color: '#1f2937',
-  },
-  {
-    name: 'Kungälv Energi',
-    shortName: 'KE',
-    href: 'https://www.kungalvenergi.se/',
-    color: '#0b5d98',
-  },
 ];
 
 const seasonFees: Array<{
@@ -296,6 +268,31 @@ function HomePage() {
 
   return (
       <main id="top">
+        <section className="section fs-home-banner" aria-labelledby="fs-home-title">
+          <a className="fs-home-poster" href={FASTNINGSSPELEN_PATH}>
+            <img
+              src={FASTNINGSSPELEN_POSTER}
+              alt="Affisch för Fästningsspelen 24–25 april 2027"
+            />
+          </a>
+          <div className="fs-home-copy">
+            <p className="eyebrow">24–25 april 2027 · Mimershallen</p>
+            <h2 id="fs-home-title">Fästningsspelen är tillbaka</h2>
+            <p>
+              Kungälvs BTK:s stora bordtennisturnering spelas på 32 bord. Åldersklasser,
+              poängklasser, öppna klasser, veteraner och para. Anmälan senast 7 april.
+            </p>
+            <div className="button-row">
+              <a className="button primary" href={FASTNINGSSPELEN_PATH}>
+                Till Fästningsspelen
+              </a>
+              <a className="button secondary" href="/tavlingar/Inbjudan-Fastningsspelen-2027.pdf" rel="noreferrer" target="_blank">
+                Läs inbjudan
+              </a>
+            </div>
+          </div>
+        </section>
+
         <section className="section path-section" aria-labelledby="paths-title">
           <div className="section-heading">
             <h2 className="path-heading" id="paths-title">
@@ -677,7 +674,7 @@ function HomePage() {
                   Stadgar 2024
                 </a>
                 <a href="/klubbkop">Klubbköp</a>
-                <a href="#sponsorer">Våra sponsorer</a>
+                <a href="/sponsorer">Våra sponsorer</a>
                 <a href="#para">ParaPingis 360</a>
                 <a href="#incheckning">Check-in i hallen</a>
                 <a href="#kontakt">Kontakta klubben</a>
@@ -829,24 +826,16 @@ function HomePage() {
           <div className="section-heading">
             <p className="eyebrow">Sponsorer</p>
             <h2 id="sponsors-title">Tack till våra sponsorer</h2>
+            <p>
+              Tack till företagen som stöttar Kungälvs BTK och gör verksamheten möjlig.
+            </p>
           </div>
-          <div className="sponsor-grid">
-            {sponsors.map((sponsor) => (
-              <a
-                className="sponsor-card"
-                href={sponsor.href}
-                key={sponsor.name}
-                rel="noreferrer"
-                target="_blank"
-              >
-                <span className="sponsor-logo" style={{ background: sponsor.color }}>
-                  <span className="sponsor-logo-badge">{sponsor.shortName}</span>
-                  <strong>{sponsor.name}</strong>
-                </span>
-                <span>{sponsor.name}</span>
-              </a>
-            ))}
-          </div>
+          <SponsorGrid />
+          <p className="sponsor-more">
+            <a className="text-link" href="/sponsorer">
+              Läs mer om våra sponsorer
+            </a>
+          </p>
         </section>
 
         <section className="section faq-section" id="fragor" aria-labelledby="faq-title">
