@@ -2329,6 +2329,18 @@ a.sponsor-card:hover {
   line-height: 1.55;
 }
 
+.swish-flow-warning {
+  margin: 0;
+  padding: 12px 14px;
+  color: var(--navy);
+  font-weight: 700;
+  line-height: 1.5;
+  background: #ffffff;
+  border: 1px solid rgba(7, 31, 58, 0.12);
+  border-left: 4px solid var(--orange);
+  border-radius: 12px;
+}
+
 .swish-flow-steps {
   margin: 0;
   padding-left: 1.2rem;
@@ -2413,6 +2425,46 @@ a.sponsor-card:hover {
   margin: 10px 0 0;
   color: var(--navy);
   font-weight: 700;
+}
+
+.signup-final-step {
+  display: grid;
+  gap: 10px;
+  padding: 20px;
+  background: #ffffff;
+  border: 2px solid rgba(7, 31, 58, 0.14);
+  border-radius: 18px;
+}
+
+.signup-final-step--ready {
+  background: var(--orange-soft);
+  border-color: var(--orange);
+}
+
+.signup-final-step-kicker {
+  margin: 0;
+  color: var(--orange);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.signup-final-step h3 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 1.15rem;
+}
+
+.signup-final-step p {
+  margin: 0;
+  color: var(--navy);
+  line-height: 1.55;
+}
+
+.signup-final-step .button {
+  justify-self: start;
+  margin-top: 4px;
 }
 
 .contact-form-link {
