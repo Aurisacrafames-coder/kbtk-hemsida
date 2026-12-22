@@ -786,8 +786,8 @@ function HomePage() {
             <article className="fee-card">
               <h3>Tävlingsavgift</h3>
               <p>
-                Swisha tävlingsavgiften till klubben innan du skickar in anmälan. Formuläret
-                visar vilket belopp och meddelande du ska använda.
+                Swisha tävlingsavgiften till klubben och skicka sedan in anmälan. Formuläret
+                visar belopp och meddelande, och anmälan är klar när det är inskickat.
               </p>
               <a className="text-link" href="/form/tavling">
                 Till tävlingsanmälan

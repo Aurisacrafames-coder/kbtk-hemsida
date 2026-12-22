@@ -112,7 +112,7 @@ export const FAQ_ENTRIES: FaqEntry[] = [
     id: 'competition',
     question: 'Hur anmäler jag mig till tävling?',
     answer:
-      'Under Tävling finns länkar för licensanmälan, tävlingsanmälan och seriestatus. Under Tävlingsanmälan finns även tävlingskalendern med kommande tävlingar. Anmäl dig via tävlingsanmälan när klubben öppnar anmälan. Vissa ungdomstävlingar (till exempel Lilla GBG-Smashen) har egen extern anmälan och ligger under Tävlingsanmälan. Kom ihåg att du behöver rätt licens (A eller B) beroende på tävlingstyp.',
+      'Under Tävling finns länkar för licensanmälan, tävlingsanmälan och seriestatus. Under Tävlingsanmälan finns även tävlingskalendern med kommande tävlingar. Anmäl dig via tävlingsanmälan när klubben öppnar anmälan. Välj klasser, swisha avgiften och skicka sedan in formuläret. Anmälan är klar när formuläret är inskickat. Vissa ungdomstävlingar (till exempel Lilla GBG-Smashen) har egen extern anmälan och ligger under Tävlingsanmälan. Kom ihåg att du behöver rätt licens (A eller B) beroende på tävlingstyp.',
     keywords: ['tävling', 'licens', 'serie', 'anmälan', 'profixio', 'kalender', 'ungdom', 'smashen'],
     link: { label: 'Till tävlingsanmälan', href: '/form/tavling' },
   },

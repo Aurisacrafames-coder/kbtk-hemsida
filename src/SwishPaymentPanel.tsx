@@ -22,6 +22,9 @@ type SwishPaymentPanelProps = {
   timing?: 'before_submit' | 'after_trial';
   feeBreakdown?: SwishFeeLine[];
   feeNote?: string;
+  /** T.ex. "anmälan" så sista steget pekar på rätt knapp. */
+  submitNoun?: string;
+  onConfirmedChange?: (confirmed: boolean) => void;
 };
 
 export function SwishPaymentPanel({
@@ -34,6 +37,8 @@ export function SwishPaymentPanel({
   timing = 'before_submit',
   feeBreakdown,
   feeNote,
+  submitNoun = 'formuläret',
+  onConfirmedChange,
 }: SwishPaymentPanelProps) {
   const [copiedField, setCopiedField] = useState<'number' | 'message' | null>(null);
   const afterTrial = timing === 'after_trial';
@@ -50,13 +55,19 @@ export function SwishPaymentPanel({
       <h3 id="swish-flow-title">
         {afterTrial
           ? 'Så swishar du medlems- och träningsavgiften'
-          : 'Betala med Swish innan du skickar in'}
+          : 'Betala med Swish — och skicka sedan in'}
       </h3>
       <p className="swish-flow-lead">
         {afterTrial
           ? 'Du swishar inte nu. Om du vill fortsätta efter provträningen gör du det senast inom en vecka.'
-          : 'Anmälan behandlas när klubben ser betalningen på Swish. Följ stegen nedan i ordning.'}
+          : `Swisha först, gå sedan tillbaka hit och skicka ${submitNoun}. Du är klar när du har skickat ${submitNoun}.`}
       </p>
+      {!afterTrial ? (
+        <p className="swish-flow-warning" role="status">
+          Efter att du swishat: kom tillbaka hit och tryck på knappen längst ner. Då skickas{' '}
+          {submitNoun} till klubben.
+        </p>
+      ) : null}
 
       <ol className="swish-flow-steps">
         <li>
@@ -91,6 +102,11 @@ export function SwishPaymentPanel({
               Belopp: <strong>{amount.toLocaleString('sv-SE')} kr</strong>
             </p>
           ) : null}
+          {!afterTrial ? (
+            <p className="swish-step-note">
+              När betalningen är klar: gå tillbaka till den här sidan.
+            </p>
+          ) : null}
         </li>
 
         <li>
@@ -114,7 +130,9 @@ export function SwishPaymentPanel({
 
         <li>
           <span className="swish-step-title">
-            {afterTrial ? 'Bekräfta och skicka intresseanmälan' : 'Bekräfta och skicka formuläret'}
+            {afterTrial
+              ? 'Bekräfta och skicka intresseanmälan'
+              : 'Gå tillbaka hit och bekräfta att du swishat'}
           </span>
           {requireAmountField ? (
             <label className="swish-amount-field">
@@ -131,9 +149,20 @@ export function SwishPaymentPanel({
             </label>
           ) : null}
           <label className="checkbox-row swish-confirm-row">
-            <input type="checkbox" name={checkboxName} required />
+            <input
+              type="checkbox"
+              name={checkboxName}
+              required
+              onChange={(event) => onConfirmedChange?.(event.target.checked)}
+            />
             <span>{checkboxLabel}</span>
           </label>
+          {!afterTrial ? (
+            <p className="swish-step-note">
+              Efter kryssrutan: tryck på knappen längst ner så att {submitNoun} skickas till
+              klubben.
+            </p>
+          ) : null}
         </li>
       </ol>
     </section>

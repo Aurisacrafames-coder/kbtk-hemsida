@@ -77,7 +77,8 @@ export function CompetitionListPage() {
           <a className="text-link" href="/form/licens">
             licensanmälan
           </a>
-          . Klubbens tävlingar betalas via Swish här. Vissa ungdomstävlingar har egen extern anmälan
+          . Klubbens tävlingar betalas via Swish, och anmälan skickas in i samma formulär. Efter
+          Swish måste du också skicka in anmälan. Vissa ungdomstävlingar har egen extern anmälan
           och avgift enligt inbjudan.
         </p>
       }
@@ -249,6 +250,7 @@ export function CompetitionSignupPage({ slug }: { slug: string }) {
   const [name, setName] = useState('');
   const [selectedClassIds, setSelectedClassIds] = useState<string[]>([]);
   const [partnersByClassId, setPartnersByClassId] = useState<Record<string, string>>({});
+  const [swishConfirmed, setSwishConfirmed] = useState(false);
 
   useEffect(() => {
     void fetchPublishedCompetition(slug)
@@ -278,6 +280,29 @@ export function CompetitionSignupPage({ slug }: { slug: string }) {
       detail: selectedClasses.map((item) => item.label).join(', '),
     });
   }, [competition, name, selectedClasses]);
+
+  const swishPanelVisible = Boolean(
+    selectedClasses.length > 0 && totalAmount > 0 && name.trim() && swishMessage,
+  );
+  const formStarted = Boolean(name.trim() || selectedClassIds.length > 0 || swishConfirmed);
+
+  useEffect(() => {
+    if (!swishPanelVisible) {
+      setSwishConfirmed(false);
+    }
+  }, [swishPanelVisible]);
+
+  useEffect(() => {
+    if (success || !formStarted) return;
+
+    function handleBeforeUnload(event: BeforeUnloadEvent) {
+      event.preventDefault();
+      event.returnValue = '';
+    }
+
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+  }, [formStarted, success]);
 
   function toggleClass(classId: string) {
     setSelectionError('');
@@ -353,6 +378,7 @@ export function CompetitionSignupPage({ slug }: { slug: string }) {
       setSelectedClassIds([]);
       setPartnersByClassId({});
       setName('');
+      setSwishConfirmed(false);
     } catch (err) {
       setSubmitError(err instanceof Error ? err.message : 'Kunde inte skicka formuläret.');
     } finally {
@@ -362,7 +388,10 @@ export function CompetitionSignupPage({ slug }: { slug: string }) {
 
   if (success) {
     return (
-      <FormShell title="Tack!" intro={<p>Tävlingsanmälan är mottagen.</p>}>
+      <FormShell
+        title="Tack!"
+        intro={<p>Tävlingsanmälan är mottagen. Klubben har fått din anmälan.</p>}
+      >
         <a className="button primary" href="/">
           Till startsidan
         </a>
@@ -409,8 +438,8 @@ export function CompetitionSignupPage({ slug }: { slug: string }) {
             <a className="text-link" href="/form/licens">
               licensanmälan
             </a>{' '}
-            först. Välj klasser, swisha totalbeloppet och skicka in anmälan. Klubben behandlar
-            anmälan när betalningen syns på Swish.
+            först. Välj klasser, swisha totalbeloppet och skicka sedan in anmälan. Klubben får
+            anmälan när formuläret är skickat, och behandlar den när betalningen syns på Swish.
           </p>
         </div>
       }
@@ -543,13 +572,15 @@ export function CompetitionSignupPage({ slug }: { slug: string }) {
           </span>
         </label>
 
-        {selectedClasses.length > 0 && totalAmount > 0 && name.trim() && swishMessage ? (
+        {swishPanelVisible ? (
           <SwishPaymentPanel
             purpose={competition.title}
             amount={totalAmount}
             message={swishMessage}
             checkboxName="swish_confirmed"
-            checkboxLabel={`Jag har swishat ${totalAmount.toLocaleString('sv-SE')} kr innan jag skickar in.`}
+            checkboxLabel={`Jag har swishat ${totalAmount.toLocaleString('sv-SE')} kr. Jag vet att jag måste skicka anmälan efteråt.`}
+            submitNoun="anmälan"
+            onConfirmedChange={setSwishConfirmed}
           />
         ) : (
           <p className="form-hint">
@@ -561,14 +592,26 @@ export function CompetitionSignupPage({ slug }: { slug: string }) {
           </p>
         )}
 
-        {submitError ? <p className="form-error">{submitError}</p> : null}
-        <button
-          className="button primary"
-          type="submit"
-          disabled={pending || selectedClasses.length === 0 || totalAmount < 1}
+        <div
+          className={`signup-final-step${swishConfirmed ? ' signup-final-step--ready' : ''}`}
+          aria-labelledby="signup-final-step-title"
         >
-          {pending ? 'Skickar…' : 'Skicka anmälan'}
-        </button>
+          <p className="signup-final-step-kicker">Sista steget</p>
+          <h3 id="signup-final-step-title">Skicka anmälan till klubben</h3>
+          <p>
+            {swishConfirmed
+              ? 'Du har markerat att du swishat. Tryck på knappen nedan så att klubben får din anmälan.'
+              : 'När du har swishat trycker du på knappen nedan. Då får klubben din anmälan.'}
+          </p>
+          {submitError ? <p className="form-error">{submitError}</p> : null}
+          <button
+            className="button primary"
+            type="submit"
+            disabled={pending || selectedClasses.length === 0 || totalAmount < 1}
+          >
+            {pending ? 'Skickar…' : 'Skicka anmälan till klubben'}
+          </button>
+        </div>
       </form>
     </FormShell>
   );
