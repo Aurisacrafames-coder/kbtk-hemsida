@@ -4,6 +4,28 @@ import {
   formatNewsDate,
   type AktuelltItem,
 } from './lib/aktuellt';
+import { splitTextWithLinks } from './lib/linkify';
+
+function NewsParagraph({ text }: { text: string }) {
+  return (
+    <p>
+      {splitTextWithLinks(text).map((part, index) =>
+        part.type === 'link' ? (
+          <a
+            key={`${index}-${part.href}`}
+            href={part.href}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {part.value}
+          </a>
+        ) : (
+          <span key={`${index}-${part.value.slice(0, 24)}`}>{part.value}</span>
+        ),
+      )}
+    </p>
+  );
+}
 
 type NewsArticlePageProps = {
   slug: string;
@@ -52,7 +74,10 @@ export default function NewsArticlePage({ slug }: NewsArticlePageProps) {
           </div>
           <div className="news-article-body">
             {body.split(/\n\s*\n/).map((paragraph, index) => (
-              <p key={`${index}-${paragraph.slice(0, 24)}`}>{paragraph.trim()}</p>
+              <NewsParagraph
+                key={`${index}-${paragraph.slice(0, 24)}`}
+                text={paragraph.trim()}
+              />
             ))}
           </div>
           {item.link ? (
