@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import {
   buildTakenJerseyAssignments,
+  BUY_SELL_URL,
   CLUB_CLOTHES_EMAIL,
   EQUIPMENT_LINKS,
   fetchPublicJerseyNumbers,
@@ -235,10 +236,26 @@ export default function ClubShopPage() {
         <p className="eyebrow">Klubben</p>
         <h1>Klubbköp</h1>
         <p>
-          Klubbkläder, matchtröjnummer och länkar till utrustning. Beställ kläder via vår leverantör
-          och ansök om nummer på matchtröja här.
+          Klubbkläder, matchtröjnummer, köp och sälj samt länkar till utrustning. Beställ kläder via
+          vår leverantör och ansök om nummer på matchtröja här.
         </p>
       </div>
+
+      <section className="panel club-shop-panel club-shop-marketplace">
+        <h2>Köp & sälj</h2>
+        <p className="club-shop-intro">
+          Köp, sälj och skänk begagnad bordtennisutrustning. Sidan är till för alla med anknytning
+          till Kungälvs BTK.
+        </p>
+        <a
+          className="button primary"
+          href={BUY_SELL_URL}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Öppna Köp & sälj
+        </a>
+      </section>
 
       <section className="panel club-shop-panel">
         <h2>Klubbkläder</h2>

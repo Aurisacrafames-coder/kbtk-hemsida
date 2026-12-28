@@ -189,6 +189,9 @@ export async function fetchPublicJerseyNumbers(): Promise<PublicJerseyNumbers> {
 
 export const CLUB_CLOTHES_EMAIL = 'sten-inge@xlntreklam.se';
 
+export const BUY_SELL_URL =
+  'https://script.google.com/macros/s/AKfycbw55Uar1Rt5kOL9tPfhm6xgWpdWDx2eoH_t5AbvfILX_ZWqnBWUiLH36NkYR_npLsk6Zw/exec';
+
 export const EQUIPMENT_LINKS = [
   {
     name: 'Stiga Sports',

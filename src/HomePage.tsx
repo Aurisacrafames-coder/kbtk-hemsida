@@ -10,6 +10,7 @@ import {
 } from './lib/fastningsspelen';
 import { FAQ_ENTRIES } from './lib/faq-knowledge';
 import { SponsorGrid } from './SponsorGrid';
+import { BUY_SELL_URL } from './lib/club-shop';
 import { fetchPublicSignupGroups, type PublicSignupGroup } from './lib/signup-groups';
 import { SignupGroupInfoPanel } from './SignupGroupInfoPanel';
 import {
@@ -675,6 +676,9 @@ function HomePage() {
                   Stadgar 2024
                 </a>
                 <a href="/klubbkop">Klubbköp</a>
+                <a href={BUY_SELL_URL} target="_blank" rel="noreferrer">
+                  Köp & sälj
+                </a>
                 <a href="/sponsorer">Våra sponsorer</a>
                 <a href="#para">ParaPingis 360</a>
                 <a href="#incheckning">Check-in i hallen</a>
