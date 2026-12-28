@@ -10,6 +10,7 @@ import { FormPage } from './FormPage';
 import { CompetitionListPage, CompetitionSignupPage } from './CompetitionForms';
 import { FaqBot } from './FaqBot';
 import { HallTodayBar } from './HallTodayBar';
+import { BUY_SELL_URL } from './lib/club-shop';
 import { getFormRouteFromPath } from './lib/forms';
 
 function readPathname() {
@@ -214,6 +215,9 @@ export default function App() {
             </a>
             <a href="/klubbkop" onClick={closeNav}>
               Klubbköp
+            </a>
+            <a href={BUY_SELL_URL} target="_blank" rel="noreferrer" onClick={closeNav}>
+              Köp & sälj
             </a>
             <a href="/#klubbinfo" onClick={closeNav}>
               Klubbinfo

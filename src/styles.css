@@ -796,6 +796,14 @@ a {
   color: var(--muted);
 }
 
+.club-shop-marketplace {
+  border-left: 5px solid var(--orange);
+}
+
+.club-shop-marketplace .button {
+  margin-top: 4px;
+}
+
 .club-shop-numbers-panel {
   margin-top: 24px;
   padding-bottom: clamp(32px, 4vw, 44px);
